@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Aikifomex — Restaurante Brasileiro</title>
+  <meta name="description" content="Aikifomex - Sabores brasileiros. Cardápio, contato e delivery." />
+  <style>
+    /* ======== base (inspirado no CSS fornecido) ======== */
+    :root{
+      --primary:#007bff;
+      --accent:#00a296;
+      --bg:#fff;
+      --text:#212529;
+      --muted:#6c757d;
+      --radius:12px;
+      --max-width:1100px;
+      --cover-url: url('https://files.aiqfome.com/restaurantes/cover/a6c99947-d685-49c0-8473-14dd43f1a9a1/restaurante_cover_20250902134515.jpeg');
+    }
+    *{box-sizing:border-box;outline:0!important}
+    html,body{height:100%}
+    body{
+      margin:0;font-family:'Open Sans', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased;display:flex;flex-direction:column;
+    }
+    a{color:var(--primary);text-decoration:none}
+    img{max-width:100%;display:block}
+    .container{width:100%;max-width:var(--max-width);margin:0 auto;padding:0 16px}
+
+    /* ======== header ======== */
+    header{position:sticky;top:0;background:rgba(255,255,255,0.85);backdrop-filter:blur(6px);z-index:40;border-bottom:1px solid #eee}
+    .header-inner{display:flex;align-items:center;justify-content:space-between;padding:12px 0}
+    .brand{display:flex;align-items:center;gap:12px}
+    .brand .logo{width:48px;height:48px;border-radius:10px;background:var(--accent);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700}
+    nav{display:flex;gap:12px;align-items:center}
+    .nav-links{display:flex;gap:12px}
+    .btn{padding:8px 12px;border-radius:10px;border:0;background:var(--primary);color:#fff;font-weight:600}
+
+    /* mobile */
+    .menu-toggle{display:none}
+    @media(max-width:880px){
+      .nav-links{display:none}
+      .menu-toggle{display:block}
+    }
+
+    /* ======== hero / cover ======== */
+    .hero{min-height:56vh;display:grid;grid-template-columns:1fr;align-items:center}
+    .restaurant-cover{background-image: var(--cover-url), url('/img/placeholder-capa.png');background-size:cover;background-position:center;height:100%;border-radius:0}
+    .hero-inner{padding:48px 0}
+    .hero-card{background:linear-gradient(180deg, rgba(0,0,0,0.35), rgba(0,0,0,0.35));color:#fff;padding:28px;border-radius:14px;max-width:720px}
+    .hero h1{margin:0;font-size:clamp(28px,4vw,44px);letter-spacing:0.6px}
+    .hero p.lead{margin:10px 0 18px;color:#f0f0f0}
+
+    /* ======== sections ======== */
+    section{padding:36px 0}
+    .section-title{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+    .card-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .card{background:#fff;border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,0.06);overflow:hidden}
+    .card .thumb{height:160px;background:#eee;background-size:cover;background-position:center}
+    .card .body{padding:12px}
+    .card h4{margin:0 0 6px}
+    .muted{color:var(--muted);font-size:0.95rem}
+    .price{font-weight:700}
+
+    @media(max-width:1100px){.card-grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:700px){.card-grid{grid-template-columns:1fr}.hero{min-height:48vh}}
+
+    /* ======== contato/footer ======== */
+    .contact-grid{display:grid;grid-template-columns:1fr 360px;gap:20px}
+    @media(max-width:980px){.contact-grid{grid-template-columns:1fr}}
+    footer{padding:24px 0;border-top:1px solid #eee;color:var(--muted)}
+
+    /* small helper */
+    .center{display:flex;align-items:center;justify-content:center}
+    .pill{display:inline-block;padding:6px 10px;border-radius:999px;background:#f1f1f1;font-size:0.9rem}
+
+    /* custom scroll */
+    ::-webkit-scrollbar{width:8px}
+    ::-webkit-scrollbar-thumb{border-radius:25px;background-color:#00a296}
+
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="logo">AF</div>
+        <div>
+          <div style="font-weight:700">Aikifomex</div>
+          <div style="font-size:13px;color:var(--muted)">Cozinha brasileira</div>
+        </div>
+      </div>
+      <nav>
+        <div class="nav-links">
+          <a href="#inicio">Início</a>
+          <a href="#cardapio">Cardápio</a>
+          <a href="#sobre">Sobre</a>
+          <a href="#contato">Contato</a>
+        </div>
+        <button class="btn">Pedir</button>
+        <button class="menu-toggle btn" id="menuToggle" aria-expanded="false">Menu</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section id="inicio" class="hero">
+      <div class="restaurant-cover" style="padding:48px 0;background-image:var(--cover-url);">
+        <div class="container hero-inner">
+          <div class="hero-card">
+            <h1>Aikifomex — Sabores do Brasil</h1>
+            <p class="lead">Comida caseira, tempero autêntico e entrega rápida. Experimente nosso cardápio carioca, nordestino e paulista — tudo em um só lugar.</p>
+            <div style="display:flex;gap:10px;flex-wrap:wrap">
+              <a class="btn" href="#cardapio">Ver Cardápio</a>
+              <a class="pill" href="#contato">Reservar Mesa</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CARDÁPIO -->
+    <section id="cardapio">
+      <div class="container">
+        <div class="section-title">
+          <h2>Cardápio</h2>
+          <div class="muted">Culinária brasileira • Pratos tradicionais</div>
+        </div>
+        <div class="card-grid">
+          <article class="card">
+            <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1604908177400-2c5a5f1b8b07?auto=format&fit=crop&w=800&q=60')"></div>
+            <div class="body">
+              <h4>Feijoada Completa</h4>
+              <div class="muted">Feijão preto, carnes selecionadas, farofa, couve e laranja.</div>
+              <div style="margin-top:8px" class="price">R$ 49,90</div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1543353071-087092ec393f?auto=format&fit=crop&w=800&q=60')"></div>
+            <div class="body">
+              <h4>Moqueca de Peixe</h4>
+              <div class="muted">Peixe fresco, dendê, leite de coco e coentro.</div>
+              <div style="margin-top:8px" class="price">R$ 59,90</div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1553163147-622ab57a76f2?auto=format&fit=crop&w=800&q=60')"></div>
+            <div class="body">
+              <h4>PF da Casa</h4>
+              <div class="muted">Arroz, feijão, bife grelhado, ovo e salada fresca.</div>
+              <div style="margin-top:8px" class="price">R$ 29,90</div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1562967916-eb82221dfb36?auto=format&fit=crop&w=800&q=60')"></div>
+            <div class="body">
+              <h4>Pastel de Feira (2 uni.)</h4>
+              <div class="muted">Pastel frito recheado — carne / queijo / camarão.</div>
+              <div style="margin-top:8px" class="price">R$ 14,90</div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1512058564366-59e6a4b82e2c?auto=format&fit=crop&w=800&q=60')"></div>
+            <div class="body">
+              <h4>Brigadeiro Gourmet</h4>
+              <div class="muted">Doce tradicional com granulado luxuoso.</div>
+              <div style="margin-top:8px" class="price">R$ 6,50</div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=60')"></div>
+            <div class="body">
+              <h4>Caldo de Mocotó</h4>
+              <div class="muted">Sabor encorpado e caseiro, perfeito para dias frios.</div>
+              <div style="margin-top:8px" class="price">R$ 18,90</div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOBRE -->
+    <section id="sobre">
+      <div class="container">
+        <div class="section-title">
+          <h2>Sobre Aikifomex</h2>
+          <div class="muted">Nossa história e valores</div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 320px;gap:20px;align-items:start">
+          <div>
+            <p>Aikifomex nasceu do desejo de reunir os sabores do Brasil em um só cardápio. Priorizamos ingredientes frescos, receitas tradicionais e atendimento acolhedor — como a comida da vovó.</p>
+            <p>Temos opções vegetarianas, pratos para compartilhar e entregamos para toda a cidade. Reservas e eventos corporativos são bem-vindos.</p>
+          </div>
+          <aside style="background:#fafafa;padding:14px;border-radius:12px">
+            <strong>Horário</strong>
+            <div class="muted" style="margin-top:6px">Seg–Sex: 11:00 — 22:00<br>Sáb–Dom: 12:00 — 23:00</div>
+            <div style="margin-top:12px"><strong>Endereço</strong><div class="muted">Rua Exemplo, 123 — Bairro — Cidade</div></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTATO -->
+    <section id="contato">
+      <div class="container">
+        <div class="section-title">
+          <h2>Contato</h2>
+          <div class="muted">Peça, reserve ou fale conosco</div>
+        </div>
+        <div class="contact-grid">
+          <div>
+            <h3>Fale com a gente</h3>
+            <p class="muted">Envie sua mensagem ou faça sua encomenda por telefone.</p>
+            <p><strong>Telefone:</strong> (11) 99999-9999</p>
+            <p><strong>Email:</strong> contato@aikifomex.com.br</p>
+
+            <form onsubmit="event.preventDefault();alert('Obrigado! Sua mensagem foi enviada (demo).');" style="margin-top:12px;display:grid;gap:8px">
+              <input placeholder="Nome" required style="padding:10px;border-radius:8px;border:1px solid #e6e6e6" />
+              <input placeholder="Telefone ou email" required style="padding:10px;border-radius:8px;border:1px solid #e6e6e6" />
+              <textarea placeholder="Mensagem" required style="padding:10px;border-radius:8px;border:1px solid #e6e6e6" rows="4"></textarea>
+              <button class="btn" type="submit">Enviar</button>
+            </form>
+          </div>
+          <div style="background:#fff;padding:14px;border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,0.04)">
+            <h4>Delivery & Retirada</h4>
+            <p class="muted">Tempo médio: 35–50 minutos</p>
+            <div style="margin-top:10px"><strong>Formas de pagamento:</strong>
+              <div class="muted">Cartão, Dinheiro, PIX</div>
+            </div>
+            <div style="margin-top:14px" class="center"><button class="btn">Pedir Agora</button></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container" style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+      <div>
+        <strong>Aikifomex</strong>
+        <div class="muted" style="font-size:13px">© Aikifomex — Todos os direitos reservados</div>
+      </div>
+      <div class="muted">Desenvolvido com ❤️</div>
+    </div>
+  </footer>
+
+  <script>
+    // menu toggle (mobile)
+    const menuToggle = document.getElementById('menuToggle')
+    menuToggle && menuToggle.addEventListener('click', ()=>{
+      const nav = document.querySelector('.nav-links')
+      const open = nav.style.display === 'flex'
+      nav.style.display = open ? 'none' : 'flex'
+      menuToggle.setAttribute('aria-expanded', String(!open))
+    })
+
+    // smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', e=>{
+        const href = a.getAttribute('href')
+        if(href.length>1){
+          e.preventDefault()
+          const el = document.querySelector(href)
+          if(el) el.scrollIntoView({behavior:'smooth',block:'start'})
+        }
+      })
+    })
+  </script>
+</body>
+</html>
